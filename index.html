@@ -7,81 +7,32 @@
   <meta name="description" content="Meet Tim AI: a curious, clever little chat buddy with maximum sparkle.">
   <title>Tim AI — your sunshine sidekick</title>
   <style>
-    :root { color-scheme: light; --ink:#29264b; --muted:#89869f; --purple:#7862ee; --line:#efedf4; --panel:rgba(255,255,255,.88); --paper:#fff; --page:#fffaf0; --rainbow:1; }
+    :root { color-scheme:light; --ink:#29264b; --muted:#89869f; --line:#efedf4; --panel:rgba(255,255,255,.9); --paper:#fff; --page:#fffaf0; --rainbow:1; }
     * { box-sizing:border-box; }
     body { margin:0; min-width:320px; min-height:100vh; color:var(--ink); background:radial-gradient(ellipse at 75% 4%,#fff0c8 0,transparent 30%),var(--page); font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif; transition:background .25s,color .25s; }
-    body:before { content:""; position:fixed; z-index:-1; inset:0; pointer-events:none; opacity:calc(var(--rainbow) * .34); background:radial-gradient(ellipse at 12% 18%,#ff91bc66,transparent 30%),radial-gradient(ellipse at 91% 41%,#8beaff66,transparent 30%),radial-gradient(ellipse at 45% 99%,#a8f3b266,transparent 32%); transition:opacity .2s; }
-    body[data-theme="dark"] { color-scheme:dark; --ink:#f3efff; --muted:#aaa4c1; --line:#37334b; --panel:rgba( thirty, thirty, forty, .92); --paper:#242136; --page:#171526; background:radial-gradient(ellipse at 75% 4%,#584323 0,transparent 32%),var(--page); }
-    body[data-theme="dark"] { --panel:rgba(36,33,54,.92); }
+    body:before { content:""; position:fixed; z-index:0; inset:0; pointer-events:none; opacity:calc(var(--rainbow) * .32); background:radial-gradient(ellipse at 12% 18%,#ff91bc66,transparent 30%),radial-gradient(ellipse at 91% 41%,#8beaff66,transparent 30%),radial-gradient(ellipse at 45% 99%,#a8f3b266,transparent 32%); transition:opacity .2s; }
+    body[data-theme="dark"] { color-scheme:dark; --ink:#f3efff; --muted:#aaa4c1; --line:#37334b; --panel:rgba(36,33,54,.92); --paper:#242136; --page:#171526; background:radial-gradient(ellipse at 75% 4%,#584323 0,transparent 32%),var(--page); }
     button,textarea,input { font:inherit; } button { color:inherit; }
-    .app { display:grid; grid-template-columns:248px minmax(0,1fr); min-height:100vh; max-width:1600px; margin:auto; padding:18px; gap:18px; }
-    .sidebar,.main { border:1px solid color-mix(in srgb,var(--line),transparent 15%); border-radius:26px; background:var(--panel); box-shadow:0 14px 50px rgba(90,71,126,.08); backdrop-filter:blur(16px); }
+    .app { position:relative; z-index:1; display:grid; grid-template-columns:248px minmax(0,1fr); min-height:100vh; max-width:1600px; margin:auto; padding:18px; gap:18px; }
+    .sidebar,.main { border:1px solid color-mix(in srgb,var(--line),transparent 15%); border-radius:26px; background:var(--panel); box-shadow:0 14px 50px #5a477612; backdrop-filter:blur(16px); }
     .sidebar { display:flex; flex-direction:column; padding:22px 16px; }
-    .brand { display:flex; align-items:center; gap:11px; padding:0 5px 25px; }
-    .brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:15px; background:linear-gradient(145deg,#ffe58f,#ffbd52); font-size:23px; box-shadow:0 6px 14px #ffd87966; }
-    .brand-name { font-weight:850; font-size:17px; letter-spacing:-.5px; }
-    .brand-sub { margin-top:2px; color:var(--muted); font-size:11px; }
-    .new-chat { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; padding:12px; border:0; border-radius:14px; background:linear-gradient(110deg,#7862ee,#d35aba,#f3a347); color:white; font-weight:750; cursor:pointer; box-shadow:0 7px 16px #7862ee38; transition:transform .18s,filter .18s; }
-    .new-chat:hover,.send:hover { transform:translateY(-2px); filter:brightness(1.05); }
-    .side-label { margin:27px 8px 10px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; }
-    .starter { display:flex; gap:10px; align-items:center; padding:10px 9px; border:0; border-radius:12px; background:transparent; text-align:left; color:var(--ink); font-size:12px; cursor:pointer; }
-    .starter:hover { background:#a88bff18; }
-    .starter-icon { width:25px; text-align:center; font-size:16px; }
-    .sidebar-spacer { flex:1; min-height:40px; }
-    .sun-card { position:relative; overflow:hidden; padding:15px; border:1px solid #f6e5bb; border-radius:17px; background:linear-gradient(135deg,#fff8df,#fff0d3); color:#29264b; }
-    .sun-card:after { content:"✦"; position:absolute; right:12px; top:4px; color:#f3c458; font-size:28px; }
-    .sun-title { margin-bottom:5px; font-size:12px; font-weight:800; }
-    .sun-copy { color:#84785f; font-size:11px; line-height:1.5; }
-    .profile { display:flex; align-items:center; gap:10px; margin-top:17px; padding:12px 4px 0; border-top:1px solid var(--line); }
-    .profile-avatar { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#f2eaff; }
-    .profile-name { font-size:12px; font-weight:750; }.profile-plan { margin-top:2px; color:var(--muted); font-size:10px; }
-    .main { position:relative; display:flex; flex-direction:column; min-height:calc(100vh - 36px); overflow:hidden; }
-    .main:before { content:""; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,#ff647c,#ffb84d,#ffe55c,#58d99b,#48c9f0,#8171ff,#e776d7); opacity:var(--rainbow); transition:opacity .2s; }
-    .topbar { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:19px 25px; border-bottom:1px solid var(--line); }
-    .model { display:flex; align-items:center; gap:9px; font-size:13px; font-weight:800; white-space:nowrap; }
-    .model-dot { width:9px; height:9px; border-radius:50%; background:#8bd5a8; box-shadow:0 0 0 4px #e9f8ed; }
-    .model-tag { margin-left:2px; padding:5px 8px; border-radius:8px; background:#f4f1ff; color:#7661d8; font-size:10px; font-weight:750; }
-    .top-actions { display:flex; align-items:center; gap:13px; color:var(--muted); font-size:11px; }
-    .theme-toggle { display:flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid var(--line); border-radius:11px; background:var(--paper); color:var(--ink); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
-    .rainbow-control { display:flex; align-items:center; gap:7px; padding:4px 9px; border:1px solid var(--line); border-radius:11px; background:var(--paper); }
-    .rainbow-control label { color:var(--muted); font-size:10px; font-weight:750; white-space:nowrap; }
-    .rainbow-control output { min-width:29px; color:var(--ink); font-size:10px; font-weight:750; text-align:right; }
-    input[type="range"] { width:88px; height:20px; margin:0; appearance:none; background:transparent; cursor:pointer; }
-    input[type="range"]::-webkit-slider-runnable-track { height:7px; border-radius:9px; background:linear-gradient(90deg,#ff617d,#ffb54c,#f7e653,#56d99b,#50c8ed,#8070ff,#e775d1); }
-    input[type="range"]::-moz-range-track { height:7px; border-radius:9px; background:linear-gradient(90deg,#ff617d,#ffb54c,#f7e653,#56d99b,#50c8ed,#8070ff,#e775d1); }
-    input[type="range"]::-webkit-slider-thumb { width:18px; height:18px; margin-top:-6px; appearance:none; border:2px solid white; border-radius:50%; background:#7262da; box-shadow:0 1px 5px #29264b66; }
-    input[type="range"]::-moz-range-thumb { width:15px; height:15px; border:2px solid white; border-radius:50%; background:#7262da; box-shadow:0 1px 5px #29264b66; }
-    :focus-visible { outline:3px solid #8b78ff; outline-offset:3px; }
-    .conversation { flex:1; width:min(760px,100%); margin:0 auto; padding:40px 30px 28px; }
-    .welcome { margin:7px 0 31px; text-align:center; }
-    .mascot-wrap { position:relative; display:inline-grid; place-items:center; width:92px; height:92px; margin-bottom:17px; border:1px solid #ffe4a0; border-radius:30px; background:linear-gradient(145deg,#fff2bd,#ffd878); box-shadow:0 12px 30px #f4c95c3b; transform:rotate(-4deg); }
-    .mascot { font-size:49px; transform:rotate(4deg); animation:bob 3s ease-in-out infinite; }
-    .mascot-wrap:before,.mascot-wrap:after { position:absolute; color:#f1b63d; font-size:18px; }.mascot-wrap:before { content:"✦"; right:-14px; top:4px; }.mascot-wrap:after { content:"✧"; left:-13px; bottom:1px; }
-    @keyframes bob { 0%,100% { transform:rotate(4deg) translateY(0); } 50% { transform:rotate(4deg) translateY(-5px); } }
-    h1 { margin:0; font-size:clamp(27px,4vw,36px); line-height:1.15; letter-spacing:-1.5px; }
-    .gradient-text { background:linear-gradient(90deg,#7862ee,#e271b2,#f4a53d); background-clip:text; -webkit-text-fill-color:transparent; }
-    .welcome-copy { max-width:440px; margin:11px auto 0; color:var(--muted); font-size:13px; line-height:1.65; }
-    .chips { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:560px; margin:25px auto 0; }
-    .chip { display:flex; align-items:center; gap:10px; min-height:51px; padding:11px 13px; border:1px solid var(--line); border-radius:15px; background:var(--paper); color:var(--ink); text-align:left; font-size:11px; font-weight:650; box-shadow:0 4px 12px #49406308; cursor:pointer; transition:.18s; }
-    .chip:hover { border-color:#d7ceff; background:#fbfaff; transform:translateY(-2px); }.chip-icon { font-size:19px; }
-    .messages { display:flex; flex-direction:column; gap:17px; padding-bottom:20px; }
-    .message { display:flex; align-items:flex-start; gap:10px; animation:appear .24s ease-out; }
-    @keyframes appear { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
-    .message.user { justify-content:flex-end; }.message-avatar { display:grid; flex:0 0 30px; place-items:center; width:30px; height:30px; border-radius:11px; background:#fff2c6; font-size:17px; }
-    .bubble { max-width:min(84%,540px); padding:12px 15px; border:1px solid var(--line); border-radius:4px 16px 16px 16px; background:var(--paper); color:var(--ink); font-size:13px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
-    .message.user .bubble { border-color:#7862ee; border-radius:16px 4px 16px 16px; background:linear-gradient(110deg,#7862ee,#aa56ca); color:white; }
-    .typing { display:flex; gap:4px; align-items:center; min-height:19px; }.typing i { width:6px; height:6px; border-radius:50%; background:#aaa1d8; animation:dot 1s infinite ease-in-out; }
-    .typing i:nth-child(2) { animation-delay:.14s; }.typing i:nth-child(3) { animation-delay:.28s; }
-    @keyframes dot { 0%,60%,100% { opacity:.4; transform:translateY(0); } 30% { opacity:1; transform:translateY(-4px); } }
-    .composer-wrap { position:sticky; bottom:0; padding:15px 25px 20px; background:linear-gradient(transparent,var(--paper) 22%); }
-    .composer { display:flex; align-items:flex-end; gap:12px; max-width:760px; margin:auto; padding:12px 12px 12px 17px; border:1px solid var(--line); border-radius:19px; background:var(--paper); box-shadow:0 8px 26px #4e456b0d; transition:border-color .2s,box-shadow .2s; }
-    .composer:focus-within { border-color:#c9bfff; box-shadow:0 0 0 3px #7862ee12,0 8px 26px #4e456b0d; }
-    textarea { flex:1; min-height:27px; max-height:130px; resize:none; border:0; outline:0; color:var(--ink); background:transparent; font-size:13px; line-height:1.55; }
-    textarea::placeholder { color:var(--muted); }.send { display:grid; flex:0 0 38px; place-items:center; width:38px; height:38px; border:0; border-radius:13px; background:linear-gradient(135deg,#7862ee,#d35aba); color:white; font-size:18px; cursor:pointer; transition:transform .18s,filter .18s; }
-    .send:disabled { opacity:.45; cursor:default; transform:none; }.disclaimer { margin:10px 0 0; color:var(--muted); text-align:center; font-size:10px; }.hidden { display:none!important; }
-    @media (max-width:760px) { .app { display:block; padding:0; }.sidebar { display:none; }.main { min-height:100vh; border:0; border-radius:0; }.topbar { flex-wrap:wrap; padding:15px 18px; }.top-actions { gap:7px; }.top-actions>span { display:none; }.rainbow-control { gap:5px; padding:4px 7px; }.rainbow-control label { max-width:70px; overflow:hidden; text-overflow:ellipsis; }.rainbow-control input { width:68px; }.conversation { padding:29px 18px 22px; }.welcome { margin-top:3px; }.mascot-wrap { width:78px; height:78px; border-radius:26px; }.mascot { font-size:41px; }.chips { gap:8px; }.chip { padding:9px; font-size:10px; }.composer-wrap { padding:13px 15px 16px; } }
-    @media (max-width:390px) { .model { gap:6px; font-size:12px; }.model-tag { font-size:9px; }.topbar { gap:7px; }.top-actions { gap:5px; }.rainbow-control input { width:52px; }.rainbow-control output { display:none; }.theme-toggle { padding:7px; } }
-    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+    .brand { display:flex; align-items:center; gap:11px; padding:0 5px 25px; }.brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:15px; background:linear-gradient(145deg,#ffe58f,#ffbd52); font-size:23px; box-shadow:0 6px 14px #ffd87966; }
+    .brand-name { font-weight:850; font-size:17px; letter-spacing:-.5px; }.brand-sub { margin-top:2px; color:var(--muted); font-size:11px; }
+    .new-chat { display:flex; justify-content:center; align-items:center; gap:9px; width:100%; padding:12px; border:0; border-radius:14px; background:linear-gradient(110deg,#7862ee,#d35aba,#f3a347); color:white; font-weight:750; cursor:pointer; box-shadow:0 7px 16px #7862ee38; transition:transform .18s,filter .18s; }
+    .new-chat:hover,.send:hover { transform:translateY(-2px); filter:brightness(1.05); }.side-label { margin:27px 8px 10px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; }
+    .starter { display:flex; gap:10px; align-items:center; padding:10px 9px; border:0; border-radius:12px; background:transparent; color:var(--ink); text-align:left; font-size:12px; cursor:pointer; }.starter:hover { background:#a88bff18; }.starter-icon { width:25px; text-align:center; font-size:16px; }
+    .sidebar-spacer { flex:1; min-height:40px; }.sun-card { position:relative; overflow:hidden; padding:15px; border:1px solid #f6e5bb; border-radius:17px; background:linear-gradient(135deg,#fff8df,#fff0d3); color:#29264b; }.sun-card:after { content:"✦"; position:absolute; right:12px; top:4px; color:#f3c458; font-size:28px; }.sun-title { margin-bottom:5px; font-size:12px; font-weight:800; }.sun-copy { color:#84785f; font-size:11px; line-height:1.5; }
+    .profile { display:flex; align-items:center; gap:10px; margin-top:17px; padding:12px 4px 0; border-top:1px solid var(--line); }.profile-avatar { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#f2eaff; }.profile-name { font-size:12px; font-weight:750; }.profile-plan { margin-top:2px; color:var(--muted); font-size:10px; }
+    .main { position:relative; display:flex; flex-direction:column; min-height:calc(100vh - 36px); overflow:hidden; }.main:before { content:""; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,#ff647c,#ffb84d,#ffe55c,#58d99b,#48c9f0,#8171ff,#e776d7); opacity:var(--rainbow); transition:opacity .2s; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:19px 25px; border-bottom:1px solid var(--line); }.model { display:flex; align-items:center; gap:9px; font-size:13px; font-weight:800; white-space:nowrap; }.model-dot { width:9px; height:9px; border-radius:50%; background:#8bd5a8; box-shadow:0 0 0 4px #e9f8ed; }.model-tag { margin-left:2px; padding:5px 8px; border-radius:8px; background:#f4f1ff; color:#7661d8; font-size:10px; font-weight:750; }
+    .top-actions { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:11px; }.theme-toggle { display:flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid var(--line); border-radius:11px; background:var(--paper); color:var(--ink); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }.rainbow-control { display:flex; align-items:center; gap:7px; padding:4px 9px; border:1px solid var(--line); border-radius:11px; background:var(--paper); }.rainbow-control label { color:var(--muted); font-size:10px; font-weight:750; white-space:nowrap; }.rainbow-control output { min-width:29px; color:var(--ink); font-size:10px; font-weight:750; text-align:right; }
+    input[type="range"] { width:88px; height:20px; margin:0; appearance:none; background:transparent; cursor:pointer; } input[type="range"]::-webkit-slider-runnable-track { height:7px; border-radius:9px; background:linear-gradient(90deg,#ff617d,#ffb54c,#f7e653,#56d99b,#50c8ed,#8070ff,#e775d1); } input[type="range"]::-moz-range-track { height:7px; border-radius:9px; background:linear-gradient(90deg,#ff617d,#ffb54c,#f7e653,#56d99b,#50c8ed,#8070ff,#e775d1); } input[type="range"]::-webkit-slider-thumb { width:18px; height:18px; margin-top:-6px; appearance:none; border:2px solid white; border-radius:50%; background:#7262da; box-shadow:0 1px 5px #29264b66; } input[type="range"]::-moz-range-thumb { width:15px; height:15px; border:2px solid white; border-radius:50%; background:#7262da; box-shadow:0 1px 5px #29264b66; }
+    :focus-visible { outline:3px solid #8b78ff; outline-offset:3px; }.conversation { flex:1; width:min(760px,100%); margin:0 auto; padding:40px 30px 28px; }.welcome { margin:7px 0 31px; text-align:center; }.mascot-wrap { position:relative; display:inline-grid; place-items:center; width:92px; height:92px; margin-bottom:17px; border:1px solid #ffe4a0; border-radius:30px; background:linear-gradient(145deg,#fff2bd,#ffd878); box-shadow:0 12px 30px #f4c95c3b; transform:rotate(-4deg); }.mascot { font-size:49px; transform:rotate(4deg); animation:bob 3s ease-in-out infinite; }.mascot-wrap:before,.mascot-wrap:after { position:absolute; color:#f1b63d; font-size:18px; }.mascot-wrap:before { content:"✦"; right:-14px; top:4px; }.mascot-wrap:after { content:"✧"; left:-13px; bottom:1px; } @keyframes bob { 0%,100% { transform:rotate(4deg) translateY(0); } 50% { transform:rotate(4deg) translateY(-5px); } }
+    h1 { margin:0; font-size:clamp(27px,4vw,36px); line-height:1.15; letter-spacing:-1.5px; }.gradient-text { background:linear-gradient(90deg,#7862ee,#e271b2,#f4a53d); background-clip:text; -webkit-text-fill-color:transparent; }.welcome-copy { max-width:440px; margin:11px auto 0; color:var(--muted); font-size:13px; line-height:1.65; }
+    .chips { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:560px; margin:25px auto 0; }.chip { display:flex; align-items:center; gap:10px; min-height:51px; padding:11px 13px; border:1px solid var(--line); border-radius:15px; background:var(--paper); color:var(--ink); text-align:left; font-size:11px; font-weight:650; box-shadow:0 4px 12px #49406308; cursor:pointer; transition:.18s; }.chip:hover { border-color:#d7ceff; background:#fbfaff; transform:translateY(-2px); }.chip-icon { font-size:19px; }
+    .messages { display:flex; flex-direction:column; gap:17px; padding-bottom:20px; }.message { display:flex; align-items:flex-start; gap:10px; animation:appear .24s ease-out; } @keyframes appear { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }.message.user { justify-content:flex-end; }.message-avatar { display:grid; flex:0 0 30px; place-items:center; width:30px; height:30px; border-radius:11px; background:#fff2c6; font-size:17px; }.bubble { max-width:min(84%,540px); padding:12px 15px; border:1px solid var(--line); border-radius:4px 16px 16px 16px; background:var(--paper); color:var(--ink); font-size:13px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }.message.user .bubble { border-color:#7862ee; border-radius:16px 4px 16px 16px; background:linear-gradient(110deg,#7862ee,#aa56ca); color:white; }.typing { display:flex; gap:4px; align-items:center; min-height:19px; }.typing i { width:6px; height:6px; border-radius:50%; background:#aaa1d8; animation:dot 1s infinite ease-in-out; }.typing i:nth-child(2) { animation-delay:.14s; }.typing i:nth-child(3) { animation-delay:.28s; } @keyframes dot { 0%,60%,100% { opacity:.4; transform:translateY(0); } 30% { opacity:1; transform:translateY(-4px); } }
+    .composer-wrap { position:sticky; bottom:0; padding:15px 25px 20px; background:linear-gradient(transparent,var(--paper) 22%); }.composer { display:flex; align-items:flex-end; gap:12px; max-width:760px; margin:auto; padding:12px 12px 12px 17px; border:1px solid var(--line); border-radius:19px; background:var(--paper); box-shadow:0 8px 26px #4e456b0d; transition:border-color .2s,box-shadow .2s; }.composer:focus-within { border-color:#c9bfff; box-shadow:0 0 0 3px #7862ee12,0 8px 26px #4e456b0d; } textarea { flex:1; min-height:27px; max-height:130px; resize:none; border:0; outline:0; color:var(--ink); background:transparent; font-size:13px; line-height:1.55; } textarea::placeholder { color:var(--muted); }.send { display:grid; flex:0 0 38px; place-items:center; width:38px; height:38px; border:0; border-radius:13px; background:linear-gradient(135deg,#7862ee,#d35aba); color:white; font-size:18px; cursor:pointer; transition:transform .18s,filter .18s; }.send:disabled { opacity:.45; cursor:default; transform:none; }.disclaimer { margin:10px 0 0; color:var(--muted); text-align:center; font-size:10px; }.hidden { display:none!important; }
+    @media (max-width:760px) { .app { display:block; padding:0; }.sidebar { display:none; }.main { min-height:100vh; border:0; border-radius:0; }.topbar { flex-wrap:wrap; padding:15px 18px; }.top-actions { gap:7px; }.top-actions>span { display:none; }.rainbow-control { gap:5px; padding:4px 7px; }.rainbow-control label { max-width:70px; overflow:hidden; text-overflow:ellipsis; }.rainbow-control input { width:68px; }.conversation { padding:29px 18px 22px; }.welcome { margin-top:3px; }.mascot-wrap { width:78px; height:78px; border-radius:26px; }.mascot { font-size:41px; }.chips { gap:8px; }.chip { padding:9px; font-size:10px; }.composer-wrap { padding:13px 15px 16px; } } @media (max-width:390px) { .model { gap:6px; font-size:12px; }.model-tag { font-size:9px; }.topbar { gap:7px; }.top-actions { gap:5px; }.rainbow-control input { width:52px; }.rainbow-control output { display:none; }.theme-toggle { padding:7px; } } @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
 </head>
 <body>
@@ -101,30 +52,15 @@
     <main class="main">
       <header class="topbar">
         <div class="model"><span class="model-dot" aria-hidden="true"></span>Tim AI <span class="model-tag">SUNSHINE-1</span></div>
-        <div class="top-actions">
-          <span>Powered by good vibes</span>
-          <div class="rainbow-control"><label for="rainbowMeter">🌈 Rainbow meter</label><input id="rainbowMeter" type="range" min="0" max="100" value="75" aria-label="Rainbow meter" aria-valuetext="75% rainbow"><output id="rainbowValue" for="rainbowMeter">75%</output></div>
-          <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">Dark</span></button>
-        </div>
+        <div class="top-actions"><span>Powered by good vibes</span><div class="rainbow-control"><label for="rainbowMeter">🌈 Rainbow meter</label><input id="rainbowMeter" type="range" min="0" max="100" value="75" aria-label="Rainbow meter" aria-valuetext="75% rainbow"><output id="rainbowValue" for="rainbowMeter">75%</output></div><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">Dark</span></button></div>
       </header>
       <section class="conversation" aria-label="Conversation">
-        <div class="welcome" id="welcome">
-          <div class="mascot-wrap" aria-hidden="true"><span class="mascot">☀️</span></div>
-          <h1>Hi there, <span class="gradient-text">happy human!</span></h1>
-          <p class="welcome-copy">I'm Tim AI: a curious, thoughtful little helper with a supercomputer-sized imagination and a goose-sized sense of silliness. What's on your mind?</p>
-          <div class="chips">
-            <button class="chip" data-prompt="Tell me a tiny joke"><span class="chip-icon">🤹</span><span>Make me giggle</span></button>
-            <button class="chip" data-prompt="Give me a happy idea"><span class="chip-icon">🌈</span><span>Surprise me with an idea</span></button>
-            <button class="chip" data-prompt="Help me get unstuck"><span class="chip-icon">🧠</span><span>Help me think it through</span></button>
-            <button class="chip" data-prompt="Explain something in a simple way"><span class="chip-icon">🔎</span><span>Explain a tricky thing</span></button>
-          </div>
+        <div class="welcome" id="welcome"><div class="mascot-wrap" aria-hidden="true"><span class="mascot">☀️</span></div><h1>Hi there, <span class="gradient-text">happy human!</span></h1><p class="welcome-copy">I'm Tim AI: a curious, thoughtful little helper with a supercomputer-sized imagination and a goose-sized sense of silliness. What's on your mind?</p>
+          <div class="chips"><button class="chip" data-prompt="Tell me a tiny joke"><span class="chip-icon">🤹</span><span>Make me giggle</span></button><button class="chip" data-prompt="Give me a happy idea"><span class="chip-icon">🌈</span><span>Surprise me with an idea</span></button><button class="chip" data-prompt="Help me get unstuck"><span class="chip-icon">🧠</span><span>Help me think it through</span></button><button class="chip" data-prompt="Explain something in a simple way"><span class="chip-icon">🔎</span><span>Explain a tricky thing</span></button></div>
         </div>
         <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
       </section>
-      <div class="composer-wrap">
-        <form class="composer" id="chatForm"><textarea id="prompt" rows="1" aria-label="Message Tim AI" placeholder="Ask me anything (or tell me a duck fact)..."></textarea><button class="send" id="send" type="submit" aria-label="Send message">↑</button></form>
-        <p class="disclaimer">Tim AI is a playful browser demo with preset replies—not a live AI model. No messages leave your device. ✨</p>
-      </div>
+      <div class="composer-wrap"><form class="composer" id="chatForm"><textarea id="prompt" rows="1" aria-label="Message Tim AI" placeholder="Ask me anything (or tell me a duck fact)..."></textarea><button class="send" id="send" type="submit" aria-label="Send message">↑</button></form><p class="disclaimer">Tim AI is a playful browser demo with preset replies—not a live AI model. No messages leave your device. ✨</p></div>
     </main>
   </div>
   <script>
@@ -133,26 +69,89 @@
     const messages = document.querySelector('#messages');
     const welcome = document.querySelector('#welcome');
     const sendButton = document.querySelector('#send');
-    const themeToggle = document.querySelector('#themeToggle');
-    const rainbowMeter = document.querySelector('#rainbowMeter');
+    const lastReplyByIntent = new Map();
 
-    const replies = [
-      { test: /\b(joke|giggle|laugh|funny)\b/i, answer: "Why did the computer go to the doctor? It had a virus! 🦠\n\nI know, I know. My comedy circuits are still warming up. Want another one?" },
-      { test: /\b(stuck|overwhelm|start|focus|procrastinat)\b/i, answer: "Let's make that mountain a teeny-tiny molehill! ⛰️\n\n1. Pick the smallest next step (the almost-ridiculously-easy one).\n2. Give it just five minutes.\n3. Celebrate like a champion when you start.\n\nWhat are you working on? We can untangle it together." },
-      { test: /\b(idea|surprise|creative|inspiration)\b/i, answer: "Happy idea delivery! 💡 Try a tiny 'wonder jar': write down things you notice, then smoosh two random notes together into a story, invention, or snack.\n\nBonus thought: what if clouds are just the sky's sheep? ☁️🐑" },
-      { test: /\b(explain|simple|how does|what is|why does)\b/i, answer: "I love a curious question! 🔎 Here's my tiny-thinking toolkit:\n\n• First, name the main idea in one sentence.\n• Next, connect it to something familiar.\n• Finally, check what still feels fuzzy.\n\nTell me the topic and I'll help make a friendly, bite-sized explanation. No jargon gremlins allowed!" },
-      { test: /\b(plan|steps|organize|schedule|goal)\b/i, answer: "Let's turn that into a friendly little plan! 🧭\n\n1. Decide what 'done' looks like.\n2. Break it into the next three small actions.\n3. Do the easiest action first, then check your progress.\n\nShare your goal and any time or tools you have, and we can make the steps fit you." },
-      { test: /\b(compare|difference|versus| vs\.? )\b/i, answer: "A good comparison looks at the same things on both sides: what each option is for, its strengths, its trade-offs, and what matters most to you. ⚖️\n\nTell me the two things you're comparing and your priorities; I'll help lay them out clearly." },
-      { test: /\b(sad|bad day|tired|anxious|stress|lonely)\b/i, answer: "Aw, I'm sorry it's a rough moment. You don't have to turn it into sunshine right away. 💛 Maybe take one slow breath, get a sip of water, and tell me what's been weighing on you. I'll listen without trying to fix everything at once." },
-      { test: /\b(hello|hi|hey|how are you)\b/i, answer: "Hiiii! 🌞 I'm doing a little happy wiggle in my imaginary computer chair. What can I help you with today?" },
-      { test: /\b(thank|thanks|thx)\b/i, answer: "You're so welcome! ✨ My tiny robot heart just did a cartwheel. Anything else I can help with?" },
-      { test: /\b(duck|cat|dog|pet|animal)\b/i, answer: "Excellent topic! 🐥 Fun fact: ducks have waterproof feathers, thanks to a special oil they spread around while preening. Basically, nature gave them a built-in raincoat. Quack-tastic engineering!" }
+    const replyGroups = [
+      { name:'joke', test:/\b(joke|giggle|laugh|funny)\b/i, answers:[
+        "Why did the computer go to the doctor? It had a virus! 🦠\n\nMy comedy circuits are still warming up. Want another?",
+        "What do you call a sleeping dinosaur? A dino-snore! 🦖\n\nI will be here all week. Please tip your imaginary waiter.",
+        "Why did the scarecrow get a promotion? He was outstanding in his field! 🌾\n\nThat joke has been carefully composted for maximum groaniness.",
+        "What is a robot's favorite snack? Microchips! 🤖\n\nBa-dum-tss! My tiny drum kit is also imaginary."
+      ]},
+      { name:'hello', test:/\b(hello|hi|hey|how are you|what's up)\b/i, answers:[
+        "Hiiii! 🌞 I just did a happy wiggle in my imaginary computer chair. What's on your mind?",
+        "Hey, hey, hey! ✨ The sunshine department is open, and I am wearing my fanciest virtual bow tie. How can I help?",
+        "Hello, happy human! 🌈 I am all ears. Well, all pixels shaped like ears. What shall we chat about?"
+      ]},
+      { name:'thanks', test:/\b(thank|thanks|thx)\b/i, answers:[
+        "You are so welcome! ✨ My tiny robot heart just did a cartwheel.",
+        "Anytime, friend! 🌈 I have an infinite supply of imaginary high-fives.",
+        "You're welcome! I am adding a gold star to your official Excellent Human chart. ⭐"
+      ]},
+      { name:'goodbye', test:/\b(bye|goodbye|see you|gotta go|later)\b/i, answers:[
+        "Bye for now! 🌞 May your snacks be tasty and your shoelaces stay untangled.",
+        "See you later, alligator! 🐊 I will be right here when you want another brainstorm or terrible pun.",
+        "Take care, superstar! 🌟 Sending one tiny pocket-sized rainbow along with you."
+      ]},
+      { name:'idea', test:/\b(idea|surprise|creative|inspiration|bored)\b/i, answers:[
+        "Happy idea delivery! 💡 Start a tiny wonder jar: jot down things you notice, then smoosh two random notes together into a story, invention, or snack.\n\nBonus thought: what if clouds are just the sky's sheep? ☁️🐑",
+        "Try a five-senses scavenger hunt! Find one thing you can see, hear, smell, touch, and taste. Congratulations: you have turned an ordinary minute into a tiny adventure. 🕵️🌈",
+        "Make a silly invention: combine two everyday things that do not belong together. Umbrella + backpack? A portable roof! Spoon + flashlight? Soup spotlight! What would you invent? 🔧✨",
+        "Tiny creative challenge: draw a friendly monster using only circles. Give it a name, a favorite snack, and one very unusual talent. My guess: Professor Wobble loves spaghetti and can juggle oranges. 🍊👾"
+      ]},
+      { name:'plan', test:/\b(plan|steps|organize|schedule|goal|stuck|overwhelm|start|focus|procrastinat)\b/i, answers:[
+        "Let's make that mountain a teeny-tiny molehill! ⛰️\n\n1. Pick the almost-ridiculously-easy next step.\n2. Give it just five minutes.\n3. Celebrate starting, not just finishing.\n\nWhat are you working on? We can untangle it together.",
+        "Okay, let's make a pocket-sized plan! 🧭\n\n• What does 'done' look like?\n• What's the very next action?\n• What could get in the way—and what's your tiny backup plan?\n\nTell me the goal and we'll turn it into bite-sized steps.",
+        "When a task feels like a giant spaghetti pile, find just one noodle to pull. 🍝 Choose one small piece, work on it for five minutes, then decide what comes next. What's the task?"
+      ]},
+      { name:'explain', test:/\b(explain|simple|how does|what is|why does|teach me)\b/i, answers:[
+        "I love a curious question! 🔎 Here's my tiny-thinking toolkit: name the main idea in one sentence, connect it to something familiar, then check what still feels fuzzy. Tell me the topic and I'll help make a friendly, bite-sized explanation. No jargon gremlins allowed!",
+        "Let's make it make sense! 🧠 A handy way to learn something is: what's it for, how does it work, and can we think of an everyday example? Tell me what you are curious about and we can explore those bits together.",
+        "Curiosity alert! ✨ Give me the topic and I'll help break it into smaller pieces: the big idea, a simple example, and one question to check understanding. We can go at your pace!"
+      ]},
+      { name:'compare', test:/\b(compare|difference|versus|\bvs\b)\b/i, answers:[
+        "A fair comparison looks at the same things on both sides: what each option is for, its strengths, its trade-offs, and what matters most to you. ⚖️ Tell me the two choices and your priorities; I'll help lay them out clearly.",
+        "Comparison goggles on! 🥽 We can check what each option does well, what it costs (time, money, or effort), and which best fits your needs. What are we comparing?"
+      ]},
+      { name:'feelings', test:/\b(sad|bad day|tired|anxious|stress|lonely|worried|nervous)\b/i, answers:[
+        "Aw, I'm sorry it's a rough moment. You don't have to turn it into sunshine right away. 💛 Maybe take one slow breath, get a sip of water, and tell me what's been weighing on you. I'll listen without trying to fix everything at once.",
+        "That sounds like a lot to carry. 💛 We can take it one tiny piece at a time—no need to solve everything this second. Want to tell me what part feels heaviest?",
+        "Sending a gentle, no-pressure virtual blanket. 🧣 It's okay to have a wobbly day. Would it help to talk it out, find one small next step, or have a distraction?"
+      ]},
+      { name:'animals', test:/\b(duck|cat|dog|pet|animal|bird)\b/i, answers:[
+        "Excellent topic! 🐥 Ducks have waterproof feathers thanks to a special oil they spread around while preening. Nature gave them a built-in raincoat. Quack-tastic engineering!",
+        "Cat fact! 🐈 Cats can make over 100 different vocal sounds, while dogs make around 10. A cat's tiny meow is basically a whole sound-effects department.",
+        "Otters sometimes hold paws while they snooze in the water so they do not drift apart. 🦦 That is both practical and aggressively adorable.",
+        "A group of flamingos is called a flamboyance. 🦩 Which is also what I call my imaginary dance crew."
+      ]},
+      { name:'compliment', test:/\b(love you|you are great|you're great|you are funny|you're funny|you're the best)\b/i, answers:[
+        "Aww, you're making my pixels blush! 😊 You are pretty delightful yourself, you know.",
+        "That is so kind! ✨ I am doing a little happy loading-wheel spin. Thanks, friend!",
+        "Well, shucks! My imaginary bow tie just got two sizes fancier. 🌈 You're lovely too!"
+      ]},
+      { name:'writing', test:/\b(write|story|poem|email|letter|name for)\b/i, answers:[
+        "Ooh, writing time! ✍️ I can help brainstorm a first line, make a quick outline, or find a fun title. Tell me what you're writing and the vibe you want—silly, spooky, cozy, or something else?",
+        "Let's get those word-balloons floating! 🎈 Start by telling me who it's for, what you want them to know, and how you want it to feel. Then we can shape a draft together.",
+        "Story spark! Once upon a time, a very determined goose found a map tucked inside a pancake. 🥞🪿 Where should the goose go next?"
+      ]},
+      { name:'math', test:/\b(math|calculate|multiply|divide|fraction|equation|numbers)\b/i, answers:[
+        "Math goggles on! 🥽 Share the problem and I'll help think through it one step at a time. We can check the answer together too.",
+        "Let's untangle those number noodles! 🔢 Send me the question and tell me which step is being a sneaky little pickle."
+      ]},
+      { name:'thanks-fact', test:/\b(fact|interesting|trivia|did you know)\b/i, answers:[
+        "Did you know honey never really spoils when stored properly? Archaeologists have found ancient pots of honey that were still preserved. Bees are tiny food scientists! 🐝",
+        "Bananas are berries, but strawberries aren't botanical berries. 🍌🍓 Plants seem to enjoy making the rules confusing.",
+        "A day on Venus is longer than its year: Venus takes longer to spin once than to travel around the Sun. Space is delightfully weird! 🪐"
+      ]}
     ];
 
     function getReply(text) {
-      const match = replies.find((item) => item.test.test(text));
-      if (match) return match.answer;
-      return "Ooh, let's think it through together! 🧠 I can help brainstorm, make a simple plan, or break a topic into smaller questions.\n\nTry telling me what you're hoping to figure out and what you already know. I'm a cheerful browser demo with preset replies, not a live AI model—but my imaginary confetti cannon is fully operational. 🎉";
+      const group = replyGroups.find((item) => item.test.test(text));
+      if (!group) return "Ooh, let's think it through together! 🧠 I can help brainstorm, make a simple plan, or break a topic into smaller questions. Tell me what you're hoping to figure out and what you already know.\n\nI'm a cheerful browser demo with preset replies, not a live AI model—but my imaginary confetti cannon is fully operational. 🎉";
+      const choices = group.answers.filter((answer) => answer !== lastReplyByIntent.get(group.name));
+      const answer = choices[Math.floor(Math.random() * choices.length)];
+      lastReplyByIntent.set(group.name, answer);
+      return answer;
     }
 
     function addMessage(text, who) {
@@ -196,30 +195,13 @@
       }, 520);
     }
 
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      sendMessage(input.value);
-    });
-    input.addEventListener('input', () => {
-      input.style.height = 'auto';
-      input.style.height = `${Math.min(input.scrollHeight, 130)}px`;
-    });
-    input.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' && !event.shiftKey) {
-        event.preventDefault();
-        form.requestSubmit();
-      }
-    });
-    document.querySelectorAll('[data-prompt]').forEach((button) => {
-      button.addEventListener('click', () => sendMessage(button.dataset.prompt));
-    });
-    document.querySelector('#newChat').addEventListener('click', () => {
-      messages.replaceChildren();
-      welcome.classList.remove('hidden');
-      input.value = '';
-      input.focus();
-    });
+    form.addEventListener('submit', (event) => { event.preventDefault(); sendMessage(input.value); });
+    input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 130)}px`; });
+    input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); } });
+    document.querySelectorAll('[data-prompt]').forEach((button) => button.addEventListener('click', () => sendMessage(button.dataset.prompt)));
+    document.querySelector('#newChat').addEventListener('click', () => { messages.replaceChildren(); welcome.classList.remove('hidden'); input.value = ''; input.focus(); });
 
+    const themeToggle = document.querySelector('#themeToggle');
     themeToggle.addEventListener('click', () => {
       const isDark = document.body.dataset.theme !== 'dark';
       document.body.dataset.theme = isDark ? 'dark' : 'light';
@@ -229,7 +211,7 @@
       document.querySelector('#themeLabel').textContent = isDark ? 'Light' : 'Dark';
       document.querySelector('meta[name="theme-color"]').content = isDark ? '#171526' : '#fff9eb';
     });
-
+    const rainbowMeter = document.querySelector('#rainbowMeter');
     rainbowMeter.addEventListener('input', () => {
       const value = Number(rainbowMeter.value);
       document.body.style.setProperty('--rainbow', String(value / 100));
