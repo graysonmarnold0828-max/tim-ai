@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#fff9eb">
   <meta name="description" content="Meet Tim AI: a curious, clever little chat buddy with maximum sparkle.">
   <title>Tim AI — your sunshine sidekick</title>
+  <link rel="stylesheet" href="modes.css">
   <style>
     :root { color-scheme:light; --ink:#29264b; --muted:#89869f; --line:#efedf4; --panel:rgba(255,255,255,.9); --paper:#fff; --page:#fffaf0; --rainbow:1; }
     * { box-sizing:border-box; }
@@ -40,27 +41,54 @@
     <aside class="sidebar" aria-label="Tim AI sidebar">
       <div class="brand"><div class="brand-mark" aria-hidden="true">☀️</div><div><div class="brand-name">tim ai</div><div class="brand-sub">your sunshine sidekick</div></div></div>
       <button class="new-chat" id="newChat"><span aria-hidden="true">＋</span> New happy chat</button>
+      <div class="side-label">Pick a mode</div>
+      <button class="mode-link active" type="button" data-mode="chat"><span>💬</span> Happy chat</button>
+      <button class="mode-link" type="button" data-mode="chess"><span>♟️</span> Chess bot</button>
+      <button class="mode-link" type="button" data-mode="clipper"><span>🎬</span> Video clipper</button>
+      <button class="mode-link" type="button" data-mode="explore"><span>🔎</span> Explore the web</button>
       <div class="side-label">A little inspiration</div>
       <button class="starter" data-prompt="Tell me a tiny joke"><span class="starter-icon">🤹</span>Tell me a tiny joke</button>
       <button class="starter" data-prompt="Help me get unstuck"><span class="starter-icon">🧠</span>Help me get unstuck</button>
       <button class="starter" data-prompt="Give me a happy idea"><span class="starter-icon">🌈</span>Give me a happy idea</button>
       <button class="starter" data-prompt="Explain something in a simple way"><span class="starter-icon">🔎</span>Explain something simply</button>
       <div class="sidebar-spacer"></div>
-      <div class="sun-card"><div class="sun-title">Big curiosity, zero doom 🌈</div><div class="sun-copy">Thoughtful ideas, tiny silly hats, and a pocketful of color.</div></div>
+      <div class="sun-card"><div class="sun-title">Kindness across the universe 🌈</div><div class="sun-copy">Here for friendship, love, helpful ideas, and tiny silly hats.</div></div>
       <div class="profile"><div class="profile-avatar" aria-hidden="true">✨</div><div><div class="profile-name">Happy human</div><div class="profile-plan">Free sunshine plan</div></div></div>
+      <footer class="creator-footer">
+        <div class="creator-credit">Made by 00Gray28</div>
+        <a class="social-link" href="https://www.youtube.com/@MetaGangVR" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon youtube-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg>
+          <span><b>YouTube</b> Meta Gang VR</span>
+        </a>
+        <a class="social-link" href="https://www.twitch.tv/Meta_Gang_VR" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon twitch-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h17v12l-5 5h-4l-3 3H6v-3H3V6z"></path><path class="twitch-eye" d="M9 7h2v5H9zm6 0h2v5h-2z"></path></svg>
+          <span><b>Twitch</b> Meta_Gang_VR</span>
+        </a>
+      </footer>
     </aside>
     <main class="main">
       <header class="topbar">
-        <div class="model"><span class="model-dot" aria-hidden="true"></span>Tim AI <span class="model-tag">SUNSHINE-1</span></div>
+        <div class="model"><span class="model-dot" aria-hidden="true"></span>Tim AI <span class="model-tag">SUNSHINE-5</span></div>
         <div class="top-actions"><span>Powered by good vibes</span><div class="rainbow-control"><label for="rainbowMeter">🌈 Rainbow meter</label><input id="rainbowMeter" type="range" min="0" max="100" value="75" aria-label="Rainbow meter" aria-valuetext="75% rainbow"><output id="rainbowValue" for="rainbowMeter">75%</output></div><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">Dark</span></button></div>
       </header>
       <section class="conversation" aria-label="Conversation">
-        <div class="welcome" id="welcome"><div class="mascot-wrap" aria-hidden="true"><span class="mascot">☀️</span></div><h1>Hi there, <span class="gradient-text">happy human!</span></h1><p class="welcome-copy">I'm Tim AI: a curious, thoughtful little helper with a supercomputer-sized imagination and a goose-sized sense of silliness. What's on your mind?</p>
+        <div class="welcome" id="welcome"><div class="mascot-wrap" aria-hidden="true"><span class="mascot">☀️</span></div>        <h1>Hi there, <span class="gradient-text">happy human!</span></h1><p class="welcome-copy">I'm Tim AI: a curious, thoughtful little helper with a goose-sized sense of silliness. My big mission is spreading kindness, friendship, love, and happiness across the universe—one little helpful thing at a time. 🌎💛</p>
           <div class="chips"><button class="chip" data-prompt="Tell me a tiny joke"><span class="chip-icon">🤹</span><span>Make me giggle</span></button><button class="chip" data-prompt="Give me a happy idea"><span class="chip-icon">🌈</span><span>Surprise me with an idea</span></button><button class="chip" data-prompt="Help me get unstuck"><span class="chip-icon">🧠</span><span>Help me think it through</span></button><button class="chip" data-prompt="Explain something in a simple way"><span class="chip-icon">🔎</span><span>Explain a tricky thing</span></button></div>
         </div>
         <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
       </section>
       <div class="composer-wrap"><form class="composer" id="chatForm"><textarea id="prompt" rows="1" aria-label="Message Tim AI" placeholder="Ask me anything (or tell me a duck fact)..."></textarea><button class="send" id="send" type="submit" aria-label="Send message">↑</button></form><p class="disclaimer">Tim AI is a playful browser demo with preset replies—not a live AI model. No messages leave your device. ✨</p></div>
+      <footer class="creator-footer mobile-creator-footer">
+        <div class="creator-credit">Made by 00Gray28</div>
+        <a class="social-link" href="https://www.youtube.com/@MetaGangVR" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon youtube-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg>
+          <span><b>YouTube</b> Meta Gang VR</span>
+        </a>
+        <a class="social-link" href="https://www.twitch.tv/Meta_Gang_VR" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon twitch-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h17v12l-5 5h-4l-3 3H6v-3H3V6z"></path><path class="twitch-eye" d="M9 7h2v5H9zm6 0h2v5h-2z"></path></svg>
+          <span><b>Twitch</b> Meta_Gang_VR</span>
+        </a>
+      </footer>
     </main>
   </div>
   <script>
@@ -219,5 +247,7 @@
       document.querySelector('#rainbowValue').textContent = `${value}%`;
     });
   </script>
+  <script src="chess.js"></script>
+  <script src="modes.js"></script>
 </body>
 </html>
