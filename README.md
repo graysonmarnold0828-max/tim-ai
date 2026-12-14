@@ -1,12 +1,12 @@
-# Tim AI ☀️
+# Tim AI ☀️🌈
 
-A sunny, silly little chat buddy with cheerful colors, big-model-style chat chrome, and locally generated playful replies.
+A sunny, silly chat-buddy demo with colorful chat chrome, a rainbow-intensity slider, dark/light mode, and a few thoughtful preset replies.
 
 ## Run locally
 
-Open `index.html` in a browser. No build step or API key needed.
+Open `index.html` in a browser. No build step or API key needed. The theme toggle and rainbow meter work in the browser; the meter adjusts the decorative rainbow colors.
 
-> Tim AI is a front-end demo, not a live large language model. Its sample replies run in your browser and are not sent to a server.
+> Tim AI is a front-end demo, not a live large language model. Replies are selected from a small set of presets, and messages stay in your browser.
 
 ## GitHub Pages
 
